@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Primary: shared theme.js -->
+  <!-- Shared theme (primary) -->
   <script src="/theme.js"></script>
 
   <style>
@@ -30,6 +30,7 @@
       background: var(--bg); color: var(--text);
       transition: background .3s, color .3s; min-height: 100vh;
     }
+    /* Topbar */
     .topbar {
       position: sticky; top: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
@@ -51,6 +52,7 @@
     }
     .theme-toggle:hover { background: var(--border); transform: rotate(15deg); }
 
+    /* Drawer */
     .drawer {
       position: fixed; top: 0; left: -300px; width: 290px; height: 100vh;
       background: var(--drawer-bg); color: var(--drawer-text);
@@ -82,6 +84,7 @@
     }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
+    /* Main */
     .container { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
     .back-link {
       display: inline-flex; align-items: center; gap: 8px;
@@ -104,6 +107,7 @@
     .page-header h1 { font-size: 1.5rem; }
     .page-header .sub { color: var(--muted); font-size: .9rem; margin-top: 4px; }
 
+    /* Reviewer cards */
     .reviewer-list { display: flex; flex-direction: column; gap: 14px; }
     .reviewer-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -146,6 +150,7 @@
   </style>
 </head>
 <body>
+  <!-- Drawer -->
   <nav class="drawer" id="drawer">
     <h2><i class="fa-solid fa-book-open"></i> <span id="drawerClass">BSAAE 1B</span></h2>
     <div class="drawer-section-title">Subjects</div>
@@ -153,6 +158,7 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
+  <!-- Topbar -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="hamburger" id="hamburger" aria-label="Open menu">
@@ -173,13 +179,10 @@
   </main>
 
   <script>
-    /* ================= FALLBACK THEME (runs if /theme.js failed) ================= */
+    /* ================= FALLBACK THEME (if /theme.js failed) ================= */
     (function () {
       'use strict';
-
-      // If theme.js already exposed initTheme, skip fallback
       if (typeof window.initTheme === 'function') {
-        // Still ensure it runs
         window.initTheme();
         return;
       }
@@ -197,8 +200,9 @@
       }
 
       function applySaved() {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved === 'dark') document.body.classList.add('dark');
+        if (localStorage.getItem(STORAGE_KEY) === 'dark') {
+          document.body.classList.add('dark');
+        }
       }
 
       function bindToggle() {
@@ -208,16 +212,14 @@
         btn.dataset.fallbackBound = '1';
 
         updateIcon();
-
         btn.addEventListener('click', () => {
           document.body.classList.toggle('dark');
-          const isDark = document.body.classList.contains('dark');
-          localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light');
+          localStorage.setItem(STORAGE_KEY,
+            document.body.classList.contains('dark') ? 'dark' : 'light');
           updateIcon();
         });
       }
 
-      // Apply on load
       applySaved();
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', bindToggle);
@@ -253,6 +255,7 @@
           const data = await res.json();
           if (data.class) document.getElementById('drawerClass').textContent = data.class;
 
+          /* Drawer: all subjects, highlight current */
           const drawerSubjects = document.getElementById('drawerSubjects');
           drawerSubjects.innerHTML = data.subjects.map((s) => {
             const active = s.name === subjectName ? 'active' : '';
@@ -264,6 +267,7 @@
             a.addEventListener('click', () => toggleDrawer(false))
           );
 
+          /* Find current subject */
           const subject = data.subjects.find((s) => s.name === subjectName);
           if (!subject) {
             document.getElementById('content').innerHTML = `
