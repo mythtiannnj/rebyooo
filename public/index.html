@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AnSc 113 Reviewer | Dashboard</title>
+  <title>BSAAE 1B - Pointers &amp; Reviewer</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
@@ -44,23 +44,49 @@
       cursor: pointer; font-size: 1.1rem; transition: all .2s;
     }
     .theme-toggle:hover { background: var(--border); transform: rotate(15deg); }
+
+    /* Drawer */
     .drawer {
-      position: fixed; top: 0; left: -280px; width: 270px; height: 100vh;
+      position: fixed; top: 0; left: -300px; width: 290px; height: 100vh;
       background: var(--drawer-bg); color: var(--drawer-text);
       padding: 22px 18px; z-index: 200; transition: left .3s ease;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
     }
     .drawer.open { left: 0; }
-    .drawer h2 { font-size: 1.1rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .drawer h2 { font-size: 1.05rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
     .drawer h2 i { color: var(--accent); }
-    .drawer a {
-      color: var(--drawer-text); text-decoration: none;
-      padding: 12px 14px; border-radius: 10px;
-      display: flex; align-items: center; gap: 12px;
-      font-size: .95rem; transition: background .2s;
+    .drawer-section-title {
+      font-size: .72rem; text-transform: uppercase; letter-spacing: 1px;
+      color: rgba(255,255,255,.45); margin: 12px 0 6px 10px;
     }
-    .drawer a:hover { background: rgba(255,255,255,.1); }
-    .drawer a i { width: 20px; text-align: center; }
+    .subject-group { display: flex; flex-direction: column; }
+    .subject-toggle {
+      background: transparent; border: none; color: var(--drawer-text);
+      padding: 12px 14px; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 12px;
+      font-size: .95rem; font-weight: 600; text-align: left;
+      transition: background .2s;
+    }
+    .subject-toggle:hover { background: rgba(255,255,255,.08); }
+    .subject-toggle .arrow {
+      margin-left: auto; font-size: .75rem; transition: transform .25s;
+    }
+    .subject-group.open .subject-toggle .arrow { transform: rotate(90deg); }
+    .subject-items {
+      display: flex; flex-direction: column; gap: 4px;
+      max-height: 0; overflow: hidden; transition: max-height .3s ease;
+      padding-left: 14px;
+    }
+    .subject-group.open .subject-items { max-height: 400px; margin-top: 4px; }
+    .subject-items a {
+      color: var(--drawer-text); text-decoration: none;
+      padding: 10px 14px; border-radius: 10px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: .88rem; transition: background .2s;
+      border-left: 2px solid transparent;
+    }
+    .subject-items a:hover { background: rgba(255,255,255,.1); border-left-color: var(--accent); }
+    .subject-items a i { width: 18px; text-align: center; opacity: .8; }
     .drawer .user-box {
       margin-top: auto; padding: 12px; border-radius: 10px;
       background: rgba(255,255,255,.08); font-size: .85rem;
@@ -71,11 +97,13 @@
       z-index: 150; opacity: 0; pointer-events: none; transition: opacity .3s;
     }
     .overlay.show { opacity: 1; pointer-events: auto; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 28px 20px; }
+
+    /* Main */
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
     .welcome {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff; padding: 36px 28px; border-radius: 20px;
-      box-shadow: var(--shadow); margin-bottom: 28px;
+      color: #fff; padding: 40px 30px; border-radius: 20px;
+      box-shadow: var(--shadow); margin-bottom: 26px;
       position: relative; overflow: hidden;
     }
     .welcome::after {
@@ -84,56 +112,68 @@
       background: rgba(255,255,255,.12);
     }
     .welcome h1 { font-size: 2rem; margin-bottom: 8px; }
-    .welcome p { opacity: .92; font-size: 1rem; }
-    .welcome .badge {
-      display: inline-block; margin-top: 14px; padding: 6px 14px;
-      background: rgba(255,255,255,.2); border-radius: 999px; font-size: .85rem;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
-    .card {
+    .welcome p { opacity: .92; font-size: 1rem; line-height: 1.5; }
+
+    /* Tutorial */
+    .tutorial {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px; box-shadow: var(--shadow);
-      transition: transform .2s;
+      border-radius: 20px; padding: 28px; box-shadow: var(--shadow);
     }
-    .card:hover { transform: translateY(-4px); }
-    .card .icon {
-      width: 50px; height: 50px; border-radius: 12px;
-      display: grid; place-items: center; font-size: 1.4rem;
-      margin-bottom: 14px; color: #fff;
+    .tutorial h2 {
+      font-size: 1.25rem; margin-bottom: 6px;
+      display: flex; align-items: center; gap: 10px;
     }
-    .icon.blue { background: #2563eb; }
-    .icon.green { background: #16a34a; }
-    .icon.orange { background: #ea580c; }
-    .icon.purple { background: #7c3aed; }
-    .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
-    .card p { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--primary); color: #fff; text-decoration: none;
-      padding: 10px 16px; border-radius: 10px; font-size: .9rem;
-      font-weight: 600; transition: background .2s;
+    .tutorial h2 i { color: var(--accent); }
+    .tutorial .subtitle { color: var(--muted); font-size: .92rem; margin-bottom: 22px; }
+    .steps { display: flex; flex-direction: column; gap: 14px; }
+    .step {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 16px 18px; border: 1px solid var(--border);
+      border-radius: 14px; background: var(--bg);
+      transition: transform .2s, border-color .2s;
     }
-    .btn:hover { background: var(--primary-dark); }
-    .btn.secondary { background: var(--border); color: var(--text); }
-    .btn.secondary:hover { background: var(--muted); color: #fff; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-top: 26px; }
-    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; }
-    .stat .num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
-    .stat .lbl { font-size: .8rem; color: var(--muted); }
+    .step:hover { transform: translateX(4px); border-color: var(--primary); }
+    .step .step-num {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800;
+      font-size: .95rem; flex-shrink: 0;
+    }
+    .step .step-body h3 { font-size: 1rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .step .step-body h3 i { color: var(--primary); font-size: .9rem; }
+    .step .step-body p { color: var(--muted); font-size: .88rem; line-height: 1.5; }
+    .step .step-body code {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 6px; font-size: .82rem;
+      color: var(--primary); font-weight: 600;
+    }
+    .tip {
+      margin-top: 20px; padding: 14px 18px; border-radius: 12px;
+      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3);
+      display: flex; gap: 12px; align-items: flex-start;
+      font-size: .9rem; color: var(--text);
+    }
+    .tip i { color: var(--accent); font-size: 1.1rem; margin-top: 2px; }
   </style>
 </head>
 <body>
   <!-- Drawer -->
   <nav class="drawer" id="drawer">
-    <h2><i class="fa-solid fa-dna"></i> AnSc 113</h2>
-    <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
-    <a href="/lecture"><i class="fa-solid fa-book-open"></i> Reviewer Quiz</a>
-    <a href="/lecture#genetics"><i class="fa-solid fa-seedling"></i> Genetics</a>
-    <a href="/lecture#breeding"><i class="fa-solid fa-cow"></i> Animal Breeding</a>
-    <a href="/lecture#reproduction"><i class="fa-solid fa-baby"></i> Reproduction</a>
+    <h2><i class="fa-solid fa-dna"></i> BSAAE 1B</h2>
+    <div class="drawer-section-title">Subjects</div>
+    <div class="subject-group open">
+      <button class="subject-toggle">
+        <i class="fa-solid fa-paw"></i> Animal Science
+        <i class="fa-solid fa-chevron-right arrow"></i>
+      </button>
+      <div class="subject-items">
+        <a href="/"><i class="fa-solid fa-house"></i> Dashboard</a>
+        <a href="/lecture"><i class="fa-solid fa-book-open"></i> Lecture</a>
+      </div>
+    </div>
     <div class="user-box">
       <div><i class="fa-solid fa-user-graduate"></i> <strong>BSAAE 1B</strong></div>
-      <div>Welcome, future Agri Engineer!</div>
+      <div>Pointers &amp; Reviewer</div>
     </div>
   </nav>
   <div class="overlay" id="overlay"></div>
@@ -144,7 +184,7 @@
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <i class="fa-solid fa-bars"></i>
       </button>
-      <div class="brand"><i class="fa-solid fa-dna"></i> AnSc 113 Reviewer</div>
+      <div class="brand"><i class="fa-solid fa-dna"></i> BSAAE 1B - Pointers &amp; Reviewer</div>
     </div>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
       <i class="fa-solid fa-moon"></i>
@@ -152,48 +192,60 @@
   </header>
 
   <main class="container">
+    <!-- Greetings only -->
     <section class="welcome">
       <h1>Welcome, <span id="welcomeName">BSAAE 1B</span>! 👋</h1>
-      <p>Your ultimate reviewer for <strong>AnSc 113 – Genetics, Animal Breeding &amp; Reproduction</strong>.</p>
-      <span class="badge"><i class="fa-solid fa-star"></i> 70 possible exam questions</span>
+      <p>This is your <strong>Pointers &amp; Reviewer</strong> hub. Follow the quick tutorial below to find your subjects.</p>
     </section>
 
-    <div class="grid">
-      <div class="card">
-        <div class="icon blue"><i class="fa-solid fa-book-open"></i></div>
-        <h3>Full Reviewer Quiz</h3>
-        <p>70 multiple-choice questions from Module 3 with instant answers.</p>
-        <a class="btn" href="/lecture"><i class="fa-solid fa-play"></i> Start Review</a>
-      </div>
-      <div class="card">
-        <div class="icon green"><i class="fa-solid fa-seedling"></i></div>
-        <h3>Genetics</h3>
-        <p>Genes, DNA, chromosomes, alleles, genotype &amp; phenotype.</p>
-        <a class="btn secondary" href="/lecture#genetics"><i class="fa-solid fa-arrow-right"></i> Study</a>
-      </div>
-      <div class="card">
-        <div class="icon orange"><i class="fa-solid fa-cow"></i></div>
-        <h3>Animal Breeding</h3>
-        <p>Objectives, breeding systems, inbreeding &amp; crossbreeding.</p>
-        <a class="btn secondary" href="/lecture#breeding"><i class="fa-solid fa-arrow-right"></i> Study</a>
-      </div>
-      <div class="card">
-        <div class="icon purple"><i class="fa-solid fa-baby"></i></div>
-        <h3>Reproduction</h3>
-        <p>Reproductive biotechnologies &amp; genetic improvement.</p>
-        <a class="btn secondary" href="/lecture#reproduction"><i class="fa-solid fa-arrow-right"></i> Study</a>
-      </div>
-    </div>
+    <!-- Tutorial: how to find a subject -->
+    <section class="tutorial">
+      <h2><i class="fa-solid fa-graduation-cap"></i> How to Find a Subject</h2>
+      <p class="subtitle">Follow these simple steps to open the lecture reviewer.</p>
 
-    <div class="stats">
-      <div class="stat"><div class="num">70</div><div class="lbl">Questions</div></div>
-      <div class="stat"><div class="num">9</div><div class="lbl">Species Covered</div></div>
-      <div class="stat"><div class="num">3</div><div class="lbl">Main Topics</div></div>
-      <div class="stat"><div class="num">A+</div><div class="lbl">Goal</div></div>
-    </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3><i class="fa-solid fa-bars"></i> Tap the menu icon</h3>
+            <p>Click the <strong>hamburger button</strong> (☰) at the top-left corner of the page to open the navigation drawer.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3><i class="fa-solid fa-folder-open"></i> Choose a Subject</h3>
+            <p>Inside the drawer, tap a subject — for example, <code>Animal Science</code> — to expand its topics.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3><i class="fa-solid fa-book-open"></i> Select "Lecture"</h3>
+            <p>Tap <code>Lecture</code> under the subject to open the reviewer and quiz page.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h3><i class="fa-solid fa-lightbulb"></i> Study or Take the Quiz</h3>
+            <p>Use the <strong>Reviewer Mode</strong> to read questions with answers, or switch to <strong>Quiz Mode</strong> to test yourself. You can also <strong>download the reviewer as PDF</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          <strong>Tip:</strong> Use the <i class="fa-solid fa-moon"></i> button at the top-right to switch between <strong>Light</strong> and <strong>Dark</strong> mode. Your preference is saved automatically.
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Shared scripts first, then page-specific -->
   <script src="/shared/theme.js"></script>
   <script src="/shared/drawer.js"></script>
   <script src="/index.js"></script>
