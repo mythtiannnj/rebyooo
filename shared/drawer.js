@@ -18,6 +18,7 @@
     );
     overlay.addEventListener('click', () => toggle(false));
 
+    // Subject accordion (Animal Science, Crop Science, Crop Protection)
     drawer.querySelectorAll('.subject-toggle').forEach((btn) => {
       btn.addEventListener('click', () => {
         const group = btn.closest('.subject-group');
@@ -25,6 +26,7 @@
       });
     });
 
+    // Close drawer on link click
     drawer.querySelectorAll('a').forEach((a) =>
       a.addEventListener('click', () => toggle(false))
     );
