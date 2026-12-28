@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnSc 113 Reviewer | Quiz</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f5f7fb; --surface: #ffffff; --text: #1e293b; --muted: #64748b;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --drawer-bg: #0f172a; --drawer-text: #f8fafc;
+      --correct: #16a34a; --wrong: #dc2626;
+    }
+    body.dark {
+      --bg: #0b1220; --surface: #111827; --text: #e5e7eb; --muted: #94a3b8;
+      --primary: #3b82f6; --primary-dark: #2563eb; --border: #1f2937;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --drawer-bg: #020617; --drawer-text: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      transition: background .3s, color .3s; min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: var(--surface);
+      border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .hamburger {
+      background: transparent; border: none; font-size: 1.4rem;
+      color: var(--text); cursor: pointer; padding: 6px 10px; border-radius: 8px;
+    }
+    .hamburger:hover { background: var(--border); }
+    .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .brand i { color: var(--primary); }
+    .theme-toggle {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); width: 40px; height: 40px; border-radius: 10px;
+      cursor: pointer; font-size: 1.1rem; transition: all .2s;
+    }
+    .theme-toggle:hover { background: var(--border); transform: rotate(15deg); }
+    .drawer {
+      position: fixed; top: 0; left: -280px; width: 270px; height: 100vh;
+      background: var(--drawer-bg); color: var(--drawer-text);
+      padding: 22px 18px; z-index: 200; transition: left .3s ease;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .drawer.open { left: 0; }
+    .drawer h2 { font-size: 1.1rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .drawer h2 i { color: #fbbf24; }
+    .drawer a {
+      color: var(--drawer-text); text-decoration: none; padding: 12px 14px;
+      border-radius: 10px; display: flex; align-items: center; gap: 12px;
+      font-size: .95rem; transition: background .2s;
+    }
+    .drawer a:hover { background: rgba(255,255,255,.1); }
+    .drawer a i { width: 20px; text-align: center; }
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.5);
+      z-index: 150; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
+    .quiz-header {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .quiz-header h1 { font-size: 1.5rem; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .quiz-header h1 i { color: var(--primary); }
+    .quiz-header p { color: var(--muted); font-size: .92rem; }
+    .progress {
+      margin-top: 14px; height: 10px; background: var(--border);
+      border-radius: 999px; overflow: hidden;
+    }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width .3s; }
+
+    .question-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .q-num { font-size: .8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: .5px; }
+    .q-text { font-size: 1.05rem; margin: 8px 0 16px; font-weight: 600; line-height: 1.45; }
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 16px; border: 2px solid var(--border);
+      border-radius: 12px; cursor: pointer; transition: all .2s;
+      background: var(--surface);
+    }
+    .option:hover { border-color: var(--primary); }
+    .option .letter {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; font-size: .85rem;
+      background: var(--border); color: var(--text); flex-shrink: 0;
+    }
+    .option.correct { border-color: var(--correct); background: rgba(22,163,74,.1); }
+    .option.correct .letter { background: var(--correct); color: #fff; }
+    .option.wrong { border-color: var(--wrong); background: rgba(220,38,38,.1); }
+    .option.wrong .letter { background: var(--wrong); color: #fff; }
+    .option.disabled { pointer-events: none; opacity: .8; }
+    .feedback {
+      margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+      font-size: .92rem; display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok { background: rgba(22,163,74,.12); color: var(--correct); }
+    .feedback.bad { background: rgba(220,38,38,.12); color: var(--wrong); }
+
+    .nav-buttons { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--primary); color: #fff; border: none;
+      padding: 12px 20px; border-radius: 10px; font-size: .95rem;
+      font-weight: 600; cursor: pointer; transition: background .2s;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn.secondary { background: var(--border); color: var(--text); }
+    .btn.secondary:hover { background: var(--muted); color: #fff; }
+
+    .result-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px 24px; text-align: center;
+      box-shadow: var(--shadow); display: none;
+    }
+    .result-card.show { display: block; }
+    .result-card .score {
+      font-size: 3rem; font-weight: 800; color: var(--primary);
+      margin: 10px 0;
+    }
+    .result-card .score-label { color: var(--muted); font-size: .95rem; }
+    .result-card .emoji { font-size: 3.5rem; margin-bottom: 8px; }
+    .loading { text-align: center; padding: 40px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav class="drawer" id="drawer">
+    <h2><i class="fa-solid fa-dna"></i> AnSc 113</h2>
+    <a href="/"><i class="fa-solid fa-house"></i> Dashboard</a>
+    <a href="/lecture"><i class="fa-solid fa-book-open"></i> Reviewer Quiz</a>
+    <a href="/lecture#genetics"><i class="fa-solid fa-seedling"></i> Genetics</a>
+    <a href="/lecture#breeding"><i class="fa-solid fa-cow"></i> Animal Breeding</a>
+    <a href="/lecture#reproduction"><i class="fa-solid fa-baby"></i> Reproduction</a>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="brand"><i class="fa-solid fa-dna"></i> AnSc 113 Reviewer</div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </header>
+
+  <main class="container">
+    <div class="quiz-header">
+      <h1><i class="fa-solid fa-book-open"></i> Final Exam Reviewer</h1>
+      <p>70 multiple-choice questions based on Module 3 – Genetics, Animal Breeding &amp; Reproduction.</p>
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    </div>
+
+    <div id="quizArea">
+      <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading questions...</div>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div class="emoji" id="resultEmoji">🎉</div>
+      <h2 id="resultTitle">Quiz Complete!</h2>
+      <div class="score" id="scoreText">0 / 0</div>
+      <div class="score-label" id="scorePercent">0%</div>
+      <div class="nav-buttons" style="justify-content:center; margin-top:24px;">
+        <button class="btn" id="restartBtn"><i class="fa-solid fa-rotate-right"></i> Retake Quiz</button>
+        <a class="btn secondary" href="/"><i class="fa-solid fa-house"></i> Dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared scripts first, then page-specific -->
+  <script src="/shared/theme.js"></script>
+  <script src="/shared/drawer.js"></script>
+  <script src="/reviewer/lecture.js"></script>
+</body>
+</html>
