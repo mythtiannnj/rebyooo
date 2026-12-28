@@ -1,4 +1,4 @@
-/* ================= Shared: Hamburger Drawer ================= */
+/* ================= Shared: Categorized Drawer ================= */
 (function () {
   'use strict';
 
@@ -17,6 +17,14 @@
       toggle(!drawer.classList.contains('open'))
     );
     overlay.addEventListener('click', () => toggle(false));
+
+    drawer.querySelectorAll('.subject-toggle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const group = btn.closest('.subject-group');
+        group.classList.toggle('open');
+      });
+    });
+
     drawer.querySelectorAll('a').forEach((a) =>
       a.addEventListener('click', () => toggle(false))
     );
