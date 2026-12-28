@@ -78,6 +78,17 @@
           "date": ""
         }
       ]
+    },
+    {
+      "name": "Understanding the Self",
+      "icon": "fa-solid fa-user-circle",
+      "reviewers": [
+        {
+          "title": "Lecture Pointers",
+          "link": "",
+          "date": ""
+        }
+      ]
     }
   ]
 }
