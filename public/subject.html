@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pointers | BSAAE 1B</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #f5f7fb; --surface: #ffffff; --text: #1e293b; --muted: #64748b;
+      --primary: #2563eb; --primary-dark: #1d4ed8; --accent: #f59e0b;
+      --border: #e2e8f0; --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --drawer-bg: #0f172a; --drawer-text: #f8fafc;
+      --success: #16a34a;
+    }
+    body.dark {
+      --bg: #0b1220; --surface: #111827; --text: #e5e7eb; --muted: #94a3b8;
+      --primary: #3b82f6; --primary-dark: #2563eb; --accent: #fbbf24;
+      --border: #1f2937; --shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --drawer-bg: #020617; --drawer-text: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      transition: background .3s, color .3s; min-height: 100vh;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: var(--surface);
+      border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
+    .hamburger {
+      background: transparent; border: none; font-size: 1.4rem;
+      color: var(--text); cursor: pointer; padding: 6px 10px; border-radius: 8px;
+    }
+    .hamburger:hover { background: var(--border); }
+    .brand { font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .brand i { color: var(--primary); }
+    .theme-toggle {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); width: 40px; height: 40px; border-radius: 10px;
+      cursor: pointer; font-size: 1.1rem; transition: all .2s;
+    }
+    .theme-toggle:hover { background: var(--border); transform: rotate(15deg); }
+
+    /* Drawer */
+    .drawer {
+      position: fixed; top: 0; left: -300px; width: 290px; height: 100vh;
+      background: var(--drawer-bg); color: var(--drawer-text);
+      padding: 22px 18px; z-index: 200; transition: left .3s ease;
+      display: flex; flex-direction: column; gap: 6px; overflow-y: auto;
+    }
+    .drawer.open { left: 0; }
+    .drawer h2 { font-size: 1.05rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+    .drawer h2 i { color: var(--accent); }
+    .drawer-section-title {
+      font-size: .72rem; text-transform: uppercase; letter-spacing: 1px;
+      color: rgba(255,255,255,.45); margin: 12px 0 6px 10px;
+    }
+    .drawer a {
+      color: var(--drawer-text); text-decoration: none;
+      padding: 12px 14px; border-radius: 10px;
+      display: flex; align-items: center; gap: 12px;
+      font-size: .95rem; font-weight: 600; transition: background .2s;
+    }
+    .drawer a:hover { background: rgba(255,255,255,.08); }
+    .drawer a.active { background: rgba(255,255,255,.14); border-left: 3px solid var(--accent); }
+    .drawer a i { width: 20px; text-align: center; }
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.5);
+      z-index: 150; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+
+    /* Main */
+    .container { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      margin-bottom: 14px; transition: color .2s;
+    }
+    .back-link:hover { color: var(--primary); }
+    .page-header {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .page-header .icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: grid; place-items: center; color: #fff; font-size: 1.4rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      flex-shrink: 0;
+    }
+    .page-header h1 { font-size: 1.5rem; }
+    .page-header .sub { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+
+    /* Reviewer cards */
+    .reviewer-list { display: flex; flex-direction: column; gap: 14px; }
+    .reviewer-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      justify-content: space-between;
+      transition: transform .2s, border-color .2s;
+    }
+    .reviewer-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .reviewer-card .left { display: flex; align-items: center; gap: 14px; }
+    .reviewer-card .file-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.1rem;
+      background: rgba(37,99,235,.12); color: var(--primary);
+      flex-shrink: 0;
+    }
+    .reviewer-card .title { font-weight: 700; font-size: 1rem; }
+    .reviewer-card .date {
+      color: var(--muted); font-size: .82rem; margin-top: 3px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .reviewer-card .date i { color: var(--accent); }
+    .download-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--success); color: #fff; text-decoration: none;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600;
+      font-size: .9rem; transition: filter .2s; white-space: nowrap;
+    }
+    .download-btn:hover { filter: brightness(0.92); }
+    .download-btn.disabled {
+      background: var(--border); color: var(--muted);
+      pointer-events: none; opacity: .8;
+    }
+    .empty {
+      text-align: center; padding: 40px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+    .loading { text-align: center; padding: 40px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- Drawer -->
+  <nav class="drawer" id="drawer">
+    <h2><i class="fa-solid fa-book-open"></i> <span id="drawerClass">BSAAE 1B</span></h2>
+    <div class="drawer-section-title">Subjects</div>
+    <div id="drawerSubjects"></div>
+  </nav>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="brand"><i class="fa-solid fa-book-open"></i> BSAAE 1B - Pointers &amp; Reviewer</div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </header>
+
+  <main class="container">
+    <a class="back-link" href="/"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    <div id="content">
+      <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading pointers...</div>
+    </div>
+  </main>
+
+  <script src="theme.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.initTheme) window.initTheme();
+
+      const hamburger = document.getElementById('hamburger');
+      const drawer = document.getElementById('drawer');
+      const overlay = document.getElementById('overlay');
+      const toggleDrawer = (open) => {
+        drawer.classList.toggle('open', open);
+        overlay.classList.toggle('show', open);
+      };
+      hamburger.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
+      overlay.addEventListener('click', () => toggleDrawer(false));
+
+      /* Get subject name from URL path: /subject/Animal%20Science */
+      const pathParts = decodeURIComponent(window.location.pathname).split('/');
+      const subjectName = pathParts[pathParts.length - 1];
+
+      async function loadSubject() {
+        try {
+          const res = await fetch('/api/config');
+          const data = await res.json();
+          if (data.class) document.getElementById('drawerClass').textContent = data.class;
+
+          /* Drawer: all subjects, highlight current */
+          const drawerSubjects = document.getElementById('drawerSubjects');
+          drawerSubjects.innerHTML = data.subjects.map((s) => {
+            const active = s.name === subjectName ? 'active' : '';
+            return `<a href="/subject/${encodeURIComponent(s.name)}" class="${active}">
+              <i class="${s.icon || 'fa-solid fa-book'}"></i> ${s.name}
+            </a>`;
+          }).join('');
+          drawerSubjects.querySelectorAll('a').forEach((a) =>
+            a.addEventListener('click', () => toggleDrawer(false))
+          );
+
+          /* Find current subject */
+          const subject = data.subjects.find((s) => s.name === subjectName);
+
+          if (!subject) {
+            document.getElementById('content').innerHTML = `
+              <div class="empty">
+                <i class="fa-solid fa-circle-exclamation" style="font-size:2rem;display:block;margin-bottom:10px;"></i>
+                <strong>Subject not found:</strong> ${subjectName}
+              </div>`;
+            return;
+          }
+
+          document.title = `${subject.name} – Pointers | BSAAE 1B`;
+
+          renderSubject(subject);
+        } catch (err) {
+          document.getElementById('content').innerHTML =
+            `<div class="loading"><i class="fa-solid fa-circle-exclamation"></i> Failed to load pointers.</div>`;
+        }
+      }
+
+      function renderSubject(subject) {
+        const reviewers = subject.reviewers || [];
+        const html = `
+          <div class="page-header">
+            <div class="icon"><i class="${subject.icon || 'fa-solid fa-book'}"></i></div>
+            <div>
+              <h1>${subject.name}</h1>
+              <div class="sub">${reviewers.length} reviewer${reviewers.length !== 1 ? 's' : ''} uploaded</div>
+            </div>
+          </div>
+          ${reviewers.length === 0
+            ? `<div class="empty"><i class="fa-solid fa-inbox" style="font-size:2rem;display:block;margin-bottom:10px;"></i> No pointers uploaded yet.</div>`
+            : `<div class="reviewer-list">
+                ${reviewers.map((r) => reviewerCard(r)).join('')}
+              </div>`
+          }
+        `;
+        document.getElementById('content').innerHTML = html;
+      }
+
+      function reviewerCard(r) {
+        const hasLink = r.link && r.link.trim() !== '';
+        const dateText = r.date && r.date.trim() !== '' ? r.date : 'No date';
+        return `
+          <div class="reviewer-card">
+            <div class="left">
+              <div class="file-icon"><i class="fa-solid fa-file-pdf"></i></div>
+              <div>
+                <div class="title">${r.title || 'Reviewer'}</div>
+                <div class="date">
+                  <i class="fa-solid fa-calendar-days"></i> ${dateText}
+                </div>
+              </div>
+            </div>
+            ${hasLink
+              ? `<a class="download-btn" href="${r.link}" target="_blank" rel="noopener">
+                   <i class="fa-solid fa-download"></i> Download
+                 </a>`
+              : `<span class="download-btn disabled">
+                   <i class="fa-solid fa-clock"></i> Not uploaded yet
+                 </span>`
+            }
+          </div>
+        `;
+      }
+
+      loadSubject();
+    })();
+  </script>
+</body>
+</html>
