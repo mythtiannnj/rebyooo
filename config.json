@@ -6,77 +6,49 @@
       "name": "Crop Protection",
       "icon": "fa-solid fa-shield-halved",
       "reviewers": [
-        {
-          "title": "Lecture Pointers",
-          "link": "",
-          "date": ""
-        }
+        { "title": "Lecture Pointers", "link": "", "date": "" }
       ]
     },
     {
       "name": "Animal Science",
       "icon": "fa-solid fa-paw",
       "reviewers": [
-        {
-          "title": "Lecture Pointers",
-          "link": "",
-          "date": ""
-        }
+        { "title": "Lecture Pointers", "link": "", "date": "" }
       ]
     },
     {
       "name": "Introduction to Agri",
       "icon": "fa-solid fa-tractor",
       "reviewers": [
-        {
-          "title": "Lecture Pointers",
-          "link": "",
-          "date": ""
-        }
+        { "title": "Lecture Pointers", "link": "", "date": "" }
       ]
     },
     {
       "name": "Crop Science",
       "icon": "fa-solid fa-seedling",
       "reviewers": [
-        {
-          "title": "Lecture Pointers",
-          "link": "",
-          "date": ""
-        }
+        { "title": "Lecture Pointers", "link": "", "date": "" }
       ]
     },
     {
       "name": "Soil Science",
       "icon": "fa-solid fa-mountain-sun",
       "reviewers": [
-        {
-          "title": "Lecture Pointers",
-          "link": "",
-          "date": ""
-        }
+        { "title": "Lecture Pointers", "link": "", "date": "" }
       ]
     },
     {
       "name": "Pathfit",
       "icon": "fa-solid fa-person-running",
       "reviewers": [
-        {
-          "title": "Lecture Pointers",
-          "link": "",
-          "date": ""
-        }
+        { "title": "Lecture Pointers", "link": "", "date": "" }
       ]
     },
     {
       "name": "Purposive Communication",
       "icon": "fa-solid fa-comments",
       "reviewers": [
-        {
-          "title": "Lecture Pointers",
-          "link": "",
-          "date": ""
-        }
+        { "title": "Lecture Pointers", "link": "", "date": "" }
       ]
     }
   ]
