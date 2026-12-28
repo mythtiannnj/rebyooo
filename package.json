@@ -1,0 +1,12 @@
+{
+  "name": "ansc113-reviewer",
+  "version": "1.0.0",
+  "description": "AnSc 113 Genetics, Animal Breeding & Reproduction Reviewer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
