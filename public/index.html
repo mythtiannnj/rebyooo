@@ -145,10 +145,7 @@
       display: grid; place-items: center; font-weight: 800;
       font-size: .85rem; flex-shrink: 0;
     }
-    .step .step-body h4 {
-      font-size: .95rem; margin-bottom: 4px;
-      display: flex; align-items: center; gap: 6px;
-    }
+    .step .step-body h4 { font-size: .95rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
     .step .step-body h4 i { color: var(--primary); font-size: .82rem; }
     .step .step-body p { color: var(--muted); font-size: .82rem; line-height: 1.45; }
     .step .step-body code {
@@ -159,58 +156,37 @@
     .tutorial-tip {
       margin-top: 16px; padding: 12px 16px; border-radius: 10px;
       background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3);
-      display: flex; gap: 10px; align-items: flex-start;
-      font-size: .85rem;
+      display: flex; gap: 10px; align-items: flex-start; font-size: .85rem;
     }
     .tutorial-tip i { color: var(--accent); font-size: 1rem; margin-top: 2px; }
 
-    /* Subject section */
-    .subject-section { margin-bottom: 28px; }
-    .subject-header {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 1.25rem; font-weight: 700; margin-bottom: 14px;
+    /* Subject cards */
+    .section-title {
+      font-size: 1.2rem; font-weight: 700; margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
     }
-    .subject-header .icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      display: grid; place-items: center; color: #fff;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      font-size: 1.1rem;
-    }
-    .reviewer-list {
+    .section-title i { color: var(--primary); }
+    .subject-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 16px;
     }
-    .reviewer-card {
+    .subject-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-      box-shadow: var(--shadow);
-      display: flex; flex-direction: column; gap: 10px;
+      border-radius: 16px; padding: 20px; text-decoration: none;
+      color: var(--text); box-shadow: var(--shadow);
+      display: flex; align-items: center; gap: 14px;
       transition: transform .2s, border-color .2s;
     }
-    .reviewer-card:hover { transform: translateY(-3px); border-color: var(--primary); }
-    .reviewer-card .rc-title {
-      font-weight: 700; font-size: 1rem;
-      display: flex; align-items: center; gap: 8px;
+    .subject-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .subject-card .icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center; color: #fff; font-size: 1.2rem;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      flex-shrink: 0;
     }
-    .reviewer-card .rc-title i { color: var(--primary); }
-    .reviewer-card .rc-date {
-      font-size: .82rem; color: var(--muted);
-      display: flex; align-items: center; gap: 6px;
-    }
-    .reviewer-card .rc-date i { color: var(--accent); }
-    .reviewer-card .rc-btn {
-      margin-top: auto;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: var(--success); color: #fff; text-decoration: none;
-      padding: 10px 14px; border-radius: 10px; font-weight: 600;
-      font-size: .9rem; transition: filter .2s;
-    }
-    .reviewer-card .rc-btn:hover { filter: brightness(0.92); }
-    .reviewer-card .rc-btn.disabled {
-      background: var(--border); color: var(--muted);
-      pointer-events: none; opacity: .8;
-    }
+    .subject-card .name { font-weight: 700; font-size: 1rem; }
+    .subject-card .count { font-size: .8rem; color: var(--muted); margin-top: 2px; }
     .loading { text-align: center; padding: 40px; color: var(--muted); }
   </style>
 </head>
@@ -244,7 +220,7 @@
     <!-- Welcome -->
     <section class="welcome">
       <h1>Welcome, <span id="welcomeClass">BSAAE 1B</span>! 👋</h1>
-      <p>Choose a subject in the menu to view and download the latest reviewer pointers.</p>
+      <p>Tap a subject below or open the menu to view its pointers and reviewers.</p>
     </section>
 
     <!-- Tutorial -->
@@ -252,8 +228,7 @@
       <div class="tutorial-head">
         <i class="fa-solid fa-graduation-cap"></i> How to Find a Reviewer
       </div>
-      <div class="tutorial-sub">Follow these quick steps to locate and download your pointers.</div>
-
+      <div class="tutorial-sub">Follow these quick steps to open and download your pointers.</div>
       <div class="steps">
         <div class="step">
           <div class="step-num">1</div>
@@ -262,75 +237,60 @@
             <p>Click the <strong>☰ hamburger button</strong> at the top-left to open the subjects drawer.</p>
           </div>
         </div>
-
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-body">
             <h4><i class="fa-solid fa-folder-open"></i> Pick a subject</h4>
-            <p>Choose a subject like <code>Animal Science</code> to expand its reviewer list.</p>
+            <p>Choose a subject like <code>Animal Science</code> — it opens its pointers page directly.</p>
           </div>
         </div>
-
         <div class="step">
           <div class="step-num">3</div>
           <div class="step-body">
-            <h4><i class="fa-solid fa-file-lines"></i> Select a reviewer</h4>
-            <p>Tap a reviewer title to jump to its card in the dashboard.</p>
+            <h4><i class="fa-solid fa-file-lines"></i> View pointers</h4>
+            <p>See each reviewer's <strong>title</strong>, <strong>date uploaded</strong>, and <strong>Download</strong> button.</p>
           </div>
         </div>
-
         <div class="step">
           <div class="step-num">4</div>
           <div class="step-body">
             <h4><i class="fa-solid fa-download"></i> Download</h4>
-            <p>Press the <strong>Download</strong> button on the card to open the Google Drive file.</p>
+            <p>Press <strong>Download</strong> to open the Google Drive file in a new tab.</p>
           </div>
         </div>
       </div>
-
       <div class="tutorial-tip">
         <i class="fa-solid fa-circle-info"></i>
-        <div>
-          <strong>Tip:</strong> Use the <i class="fa-solid fa-moon"></i> button at the top-right to switch between <strong>Light</strong> and <strong>Dark</strong> mode. Your choice is saved automatically.
-        </div>
+        <div><strong>Tip:</strong> Use the <i class="fa-solid fa-moon"></i> button at the top-right to switch Light / Dark mode.</div>
       </div>
     </section>
 
-    <!-- Subjects -->
-    <div id="subjectsArea">
+    <!-- Subject cards -->
+    <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> Subjects</h2>
+    <div id="subjectsArea" class="subject-grid">
       <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading subjects...</div>
     </div>
   </main>
 
   <script src="theme.js"></script>
   <script>
-    /* ================= App logic ================= */
     (function () {
       'use strict';
-
-      /* Theme */
       if (window.initTheme) window.initTheme();
 
-      /* Drawer */
       const hamburger = document.getElementById('hamburger');
       const drawer = document.getElementById('drawer');
       const overlay = document.getElementById('overlay');
-
       const toggleDrawer = (open) => {
         drawer.classList.toggle('open', open);
         overlay.classList.toggle('show', open);
       };
-
-      hamburger.addEventListener('click', () =>
-        toggleDrawer(!drawer.classList.contains('open'))
-      );
+      hamburger.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
       overlay.addEventListener('click', () => toggleDrawer(false));
 
-      /* Load config */
       async function loadConfig() {
         try {
           const res = await fetch('/api/config');
-          if (!res.ok) throw new Error('Failed');
           const data = await res.json();
           render(data);
         } catch (err) {
@@ -339,82 +299,34 @@
         }
       }
 
-      /* Render */
       function render(data) {
         if (data.class) {
           document.getElementById('welcomeClass').textContent = data.class;
           document.getElementById('drawerClass').textContent = data.class;
         }
 
-        /* Drawer subjects */
+        /* Drawer: subject links navigate directly to /subject/:name */
         const drawerSubjects = document.getElementById('drawerSubjects');
-        drawerSubjects.innerHTML = data.subjects.map((s, idx) => `
-          <div class="subject-group ${idx === 0 ? 'open' : ''}">
-            <button class="subject-toggle">
-              <i class="${s.icon || 'fa-solid fa-book'}"></i> ${s.name}
-              <i class="fa-solid fa-chevron-right arrow"></i>
-            </button>
-            <div class="subject-items">
-              ${s.reviewers.map((r) => `
-                <a href="#subject-${idx}" class="drawer-jump" data-target="subject-${idx}">
-                  <i class="fa-solid fa-book-open"></i> ${r.title}
-                </a>
-              `).join('')}
-            </div>
-          </div>
+        drawerSubjects.innerHTML = data.subjects.map((s) => `
+          <a href="/subject/${encodeURIComponent(s.name)}" style="color:var(--drawer-text);text-decoration:none;padding:12px 14px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:.95rem;font-weight:600;">
+            <i class="${s.icon || 'fa-solid fa-book'}"></i> ${s.name}
+          </a>
         `).join('');
+        drawerSubjects.querySelectorAll('a').forEach((a) =>
+          a.addEventListener('click', () => toggleDrawer(false))
+        );
 
-        drawerSubjects.querySelectorAll('.subject-toggle').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            btn.closest('.subject-group').classList.toggle('open');
-          });
-        });
-
-        drawerSubjects.querySelectorAll('.drawer-jump').forEach((a) => {
-          a.addEventListener('click', (e) => {
-            e.preventDefault();
-            toggleDrawer(false);
-            const target = document.getElementById(a.dataset.target);
-            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-        });
-
-        /* Main content */
+        /* Subject cards */
         const area = document.getElementById('subjectsArea');
-        area.innerHTML = data.subjects.map((s, idx) => `
-          <section class="subject-section" id="subject-${idx}">
-            <div class="subject-header">
-              <div class="icon"><i class="${s.icon || 'fa-solid fa-book'}"></i></div>
-              <div>${s.name}</div>
+        area.innerHTML = data.subjects.map((s) => `
+          <a class="subject-card" href="/subject/${encodeURIComponent(s.name)}">
+            <div class="icon"><i class="${s.icon || 'fa-solid fa-book'}"></i></div>
+            <div>
+              <div class="name">${s.name}</div>
+              <div class="count">${s.reviewers.length} reviewer${s.reviewers.length !== 1 ? 's' : ''}</div>
             </div>
-            <div class="reviewer-list">
-              ${s.reviewers.map((r) => reviewerCard(r)).join('')}
-            </div>
-          </section>
+          </a>
         `).join('');
-      }
-
-      function reviewerCard(r) {
-        const hasLink = r.link && r.link.trim() !== '';
-        const dateText = r.date && r.date.trim() !== '' ? r.date : 'No date';
-        return `
-          <div class="reviewer-card">
-            <div class="rc-title">
-              <i class="fa-solid fa-file-lines"></i> ${r.title || 'Reviewer'}
-            </div>
-            <div class="rc-date">
-              <i class="fa-solid fa-calendar-days"></i> ${dateText}
-            </div>
-            ${hasLink
-              ? `<a class="rc-btn" href="${r.link}" target="_blank" rel="noopener">
-                   <i class="fa-solid fa-download"></i> Download
-                 </a>`
-              : `<span class="rc-btn disabled">
-                   <i class="fa-solid fa-clock"></i> Not uploaded yet
-                 </span>`
-            }
-          </div>
-        `;
       }
 
       loadConfig();
