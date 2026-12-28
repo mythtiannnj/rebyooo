@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+
+  <!-- Open book -->
+  <g fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left page -->
+    <path d="M14 18 C20 16, 27 16, 32 19 L32 46 C27 43, 20 43, 14 45 Z"/>
+    <!-- Right page -->
+    <path d="M50 18 C44 16, 37 16, 32 19 L32 46 C37 43, 44 43, 50 45 Z"/>
+    <!-- Spine -->
+    <line x1="32" y1="19" x2="32" y2="46"/>
+  </g>
+
+  <!-- Text lines on pages -->
+  <g stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round">
+    <line x1="19" y1="25" x2="28" y2="25"/>
+    <line x1="19" y1="31" x2="28" y2="31"/>
+    <line x1="19" y1="37" x2="26" y2="37"/>
+    <line x1="36" y1="25" x2="45" y2="25"/>
+    <line x1="36" y1="31" x2="45" y2="31"/>
+    <line x1="36" y1="37" x2="43" y2="37"/>
+  </g>
+
+  <!-- Checkmark badge -->
+  <circle cx="47" cy="47" r="10" fill="#16a34a" stroke="#ffffff" stroke-width="2.5"/>
+  <path d="M42.5 47.2 L45.8 50.5 L51.5 44" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
