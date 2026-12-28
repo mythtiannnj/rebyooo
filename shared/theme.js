@@ -11,7 +11,7 @@
   }
 
   window.initTheme = function initTheme() {
-    const saved = localStorage.getItem('ansc-theme');
+    const saved = localStorage.getItem('bsaae-theme');
     if (saved === 'dark') document.body.classList.add('dark');
 
     const btn = document.getElementById('themeToggle');
@@ -21,7 +21,7 @@
     btn.addEventListener('click', () => {
       document.body.classList.toggle('dark');
       const isDark = document.body.classList.contains('dark');
-      localStorage.setItem('ansc-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('bsaae-theme', isDark ? 'dark' : 'light');
       updateIcon(btn);
     });
   };
