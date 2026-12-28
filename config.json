@@ -7,13 +7,18 @@
       "icon": "fa-solid fa-paw",
       "reviewers": [
         {
-          "title": "Lecture Module 3 (Final Exam)",
+          "title": "Lecture Module 3",
           "link": "https://drive.google.com/file/d/1a1xq5mnv0W8fAEMuY1jyoecFA95z72mF/view?usp=drivesdk",
           "date": "12/29/26"
         },
        {
         "title": "Animal Nutrition",
           "link": "https://drive.google.com/file/d/1AsauqVIixlDdo8vx2mT_OxSc_MIRS2Yn/view?usp=drivesdk",
+          "date": "12/29/26"
+        },
+       {
+          "title": "Lab Ex. 6, 7, 8",
+          "link": "https://drive.google.com/file/d/1eBlrslmGhK4kRb8VS04Vh5_UXgVeSG9n/view?usp=drivesdk",
           "date": "12/29/26"
         }
       ]
