@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BSAAE 1B - Pointers &amp; Reviewer</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     :root {
@@ -103,7 +104,7 @@
     .welcome {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #fff; padding: 34px 28px; border-radius: 20px;
-      box-shadow: var(--shadow); margin-bottom: 26px;
+      box-shadow: var(--shadow); margin-bottom: 22px;
       position: relative; overflow: hidden;
     }
     .welcome::after {
@@ -113,6 +114,55 @@
     }
     .welcome h1 { font-size: 1.9rem; margin-bottom: 6px; }
     .welcome p { opacity: .92; font-size: 1rem; }
+
+    /* Tutorial */
+    .tutorial {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+    .tutorial-head {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.15rem; font-weight: 700; margin-bottom: 4px;
+    }
+    .tutorial-head i { color: var(--accent); }
+    .tutorial-sub { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .step {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 16px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--bg);
+      transition: transform .2s, border-color .2s;
+    }
+    .step:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .step .step-num {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800;
+      font-size: .85rem; flex-shrink: 0;
+    }
+    .step .step-body h4 {
+      font-size: .95rem; margin-bottom: 4px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .step .step-body h4 i { color: var(--primary); font-size: .82rem; }
+    .step .step-body p { color: var(--muted); font-size: .82rem; line-height: 1.45; }
+    .step .step-body code {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 5px; font-size: .78rem;
+      color: var(--primary); font-weight: 600;
+    }
+    .tutorial-tip {
+      margin-top: 16px; padding: 12px 16px; border-radius: 10px;
+      background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.3);
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: .85rem;
+    }
+    .tutorial-tip i { color: var(--accent); font-size: 1rem; margin-top: 2px; }
 
     /* Subject section */
     .subject-section { margin-bottom: 28px; }
@@ -167,7 +217,7 @@
 <body>
   <!-- Drawer -->
   <nav class="drawer" id="drawer">
-    <h2><i class="fa-solid fa-dna"></i> <span id="drawerClass">BSAAE 1B</span></h2>
+    <h2><i class="fa-solid fa-book-open"></i> <span id="drawerClass">BSAAE 1B</span></h2>
     <div class="drawer-section-title">Subjects</div>
     <div id="drawerSubjects"></div>
     <div class="user-box">
@@ -183,7 +233,7 @@
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <i class="fa-solid fa-bars"></i>
       </button>
-      <div class="brand"><i class="fa-solid fa-dna"></i> BSAAE 1B - Pointers &amp; Reviewer</div>
+      <div class="brand"><i class="fa-solid fa-book-open"></i> BSAAE 1B - Pointers &amp; Reviewer</div>
     </div>
     <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
       <i class="fa-solid fa-moon"></i>
@@ -191,11 +241,62 @@
   </header>
 
   <main class="container">
+    <!-- Welcome -->
     <section class="welcome">
       <h1>Welcome, <span id="welcomeClass">BSAAE 1B</span>! 👋</h1>
       <p>Choose a subject in the menu to view and download the latest reviewer pointers.</p>
     </section>
 
+    <!-- Tutorial -->
+    <section class="tutorial">
+      <div class="tutorial-head">
+        <i class="fa-solid fa-graduation-cap"></i> How to Find a Reviewer
+      </div>
+      <div class="tutorial-sub">Follow these quick steps to locate and download your pointers.</div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h4><i class="fa-solid fa-bars"></i> Tap the menu</h4>
+            <p>Click the <strong>☰ hamburger button</strong> at the top-left to open the subjects drawer.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h4><i class="fa-solid fa-folder-open"></i> Pick a subject</h4>
+            <p>Choose a subject like <code>Animal Science</code> to expand its reviewer list.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h4><i class="fa-solid fa-file-lines"></i> Select a reviewer</h4>
+            <p>Tap a reviewer title to jump to its card in the dashboard.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <h4><i class="fa-solid fa-download"></i> Download</h4>
+            <p>Press the <strong>Download</strong> button on the card to open the Google Drive file.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tutorial-tip">
+        <i class="fa-solid fa-circle-info"></i>
+        <div>
+          <strong>Tip:</strong> Use the <i class="fa-solid fa-moon"></i> button at the top-right to switch between <strong>Light</strong> and <strong>Dark</strong> mode. Your choice is saved automatically.
+        </div>
+      </div>
+    </section>
+
+    <!-- Subjects -->
     <div id="subjectsArea">
       <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Loading subjects...</div>
     </div>
@@ -207,10 +308,10 @@
     (function () {
       'use strict';
 
-      /* ---------- Theme ---------- */
+      /* Theme */
       if (window.initTheme) window.initTheme();
 
-      /* ---------- Drawer ---------- */
+      /* Drawer */
       const hamburger = document.getElementById('hamburger');
       const drawer = document.getElementById('drawer');
       const overlay = document.getElementById('overlay');
@@ -225,11 +326,11 @@
       );
       overlay.addEventListener('click', () => toggleDrawer(false));
 
-      /* ---------- Load config ---------- */
+      /* Load config */
       async function loadConfig() {
         try {
           const res = await fetch('/api/config');
-          if (!res.ok) throw new Error('Failed to load config');
+          if (!res.ok) throw new Error('Failed');
           const data = await res.json();
           render(data);
         } catch (err) {
@@ -238,9 +339,8 @@
         }
       }
 
-      /* ---------- Render everything ---------- */
+      /* Render */
       function render(data) {
-        /* Update class name */
         if (data.class) {
           document.getElementById('welcomeClass').textContent = data.class;
           document.getElementById('drawerClass').textContent = data.class;
@@ -264,14 +364,12 @@
           </div>
         `).join('');
 
-        /* Drawer accordion */
         drawerSubjects.querySelectorAll('.subject-toggle').forEach((btn) => {
           btn.addEventListener('click', () => {
             btn.closest('.subject-group').classList.toggle('open');
           });
         });
 
-        /* Drawer jump → close + scroll */
         drawerSubjects.querySelectorAll('.drawer-jump').forEach((a) => {
           a.addEventListener('click', (e) => {
             e.preventDefault();
@@ -296,7 +394,6 @@
         `).join('');
       }
 
-      /* ---------- Reviewer card ---------- */
       function reviewerCard(r) {
         const hasLink = r.link && r.link.trim() !== '';
         const dateText = r.date && r.date.trim() !== '' ? r.date : 'No date';
@@ -320,7 +417,6 @@
         `;
       }
 
-      /* ---------- Boot ---------- */
       loadConfig();
     })();
   </script>
