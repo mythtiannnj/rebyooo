@@ -6,6 +6,10 @@
   <title>Pointers | BSAAE 1B</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Primary: shared theme.js -->
+  <script src="/theme.js"></script>
+
   <style>
     :root {
       --bg: #f5f7fb; --surface: #ffffff; --text: #1e293b; --muted: #64748b;
@@ -31,7 +35,6 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 20px; background: var(--surface);
       border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
-      transition: background .3s, border-color .3s;
     }
     .topbar-left { display: flex; align-items: center; gap: 14px; }
     .hamburger {
@@ -48,7 +51,6 @@
     }
     .theme-toggle:hover { background: var(--border); transform: rotate(15deg); }
 
-    /* Drawer */
     .drawer {
       position: fixed; top: 0; left: -300px; width: 290px; height: 100vh;
       background: var(--drawer-bg); color: var(--drawer-text);
@@ -80,7 +82,6 @@
     }
     .overlay.show { opacity: 1; pointer-events: auto; }
 
-    /* Main */
     .container { max-width: 900px; margin: 0 auto; padding: 28px 20px; }
     .back-link {
       display: inline-flex; align-items: center; gap: 8px;
@@ -93,7 +94,6 @@
       border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
       margin-bottom: 24px;
       display: flex; align-items: center; gap: 16px;
-      transition: background .3s, border-color .3s;
     }
     .page-header .icon {
       width: 56px; height: 56px; border-radius: 14px;
@@ -104,14 +104,13 @@
     .page-header h1 { font-size: 1.5rem; }
     .page-header .sub { color: var(--muted); font-size: .9rem; margin-top: 4px; }
 
-    /* Reviewer cards */
     .reviewer-list { display: flex; flex-direction: column; gap: 14px; }
     .reviewer-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
       display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
       justify-content: space-between;
-      transition: transform .2s, border-color .2s, background .3s;
+      transition: transform .2s, border-color .2s;
     }
     .reviewer-card:hover { transform: translateY(-2px); border-color: var(--primary); }
     .reviewer-card .left { display: flex; align-items: center; gap: 14px; }
@@ -147,7 +146,6 @@
   </style>
 </head>
 <body>
-  <!-- Drawer -->
   <nav class="drawer" id="drawer">
     <h2><i class="fa-solid fa-book-open"></i> <span id="drawerClass">BSAAE 1B</span></h2>
     <div class="drawer-section-title">Subjects</div>
@@ -155,7 +153,6 @@
   </nav>
   <div class="overlay" id="overlay"></div>
 
-  <!-- Topbar -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="hamburger" id="hamburger" aria-label="Open menu">
@@ -175,14 +172,67 @@
     </div>
   </main>
 
-  <script src="theme.js"></script>
   <script>
+    /* ================= FALLBACK THEME (runs if /theme.js failed) ================= */
     (function () {
       'use strict';
 
-      /* ✅ FIX: initialize theme first */
-      if (window.initTheme) window.initTheme();
+      // If theme.js already exposed initTheme, skip fallback
+      if (typeof window.initTheme === 'function') {
+        // Still ensure it runs
+        window.initTheme();
+        return;
+      }
 
+      const STORAGE_KEY = 'bsaae-theme';
+
+      function updateIcon() {
+        const btn = document.getElementById('themeToggle');
+        if (!btn) return;
+        const icon = btn.querySelector('i');
+        if (!icon) return;
+        icon.className = document.body.classList.contains('dark')
+          ? 'fa-solid fa-sun'
+          : 'fa-solid fa-moon';
+      }
+
+      function applySaved() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'dark') document.body.classList.add('dark');
+      }
+
+      function bindToggle() {
+        const btn = document.getElementById('themeToggle');
+        if (!btn) return;
+        if (btn.dataset.fallbackBound === '1') return;
+        btn.dataset.fallbackBound = '1';
+
+        updateIcon();
+
+        btn.addEventListener('click', () => {
+          document.body.classList.toggle('dark');
+          const isDark = document.body.classList.contains('dark');
+          localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light');
+          updateIcon();
+        });
+      }
+
+      // Apply on load
+      applySaved();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindToggle);
+      } else {
+        bindToggle();
+      }
+    })();
+  </script>
+
+  <script>
+    /* ================= SUBJECT PAGE LOGIC ================= */
+    (function () {
+      'use strict';
+
+      /* Drawer */
       const hamburger = document.getElementById('hamburger');
       const drawer = document.getElementById('drawer');
       const overlay = document.getElementById('overlay');
@@ -193,7 +243,7 @@
       hamburger.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
       overlay.addEventListener('click', () => toggleDrawer(false));
 
-      /* Get subject name from URL: /subject/Animal%20Science */
+      /* Subject name from URL */
       const pathParts = decodeURIComponent(window.location.pathname).split('/');
       const subjectName = pathParts[pathParts.length - 1];
 
