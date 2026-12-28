@@ -31,6 +31,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 20px; background: var(--surface);
       border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+      transition: background .3s, border-color .3s;
     }
     .topbar-left { display: flex; align-items: center; gap: 14px; }
     .hamburger {
@@ -68,7 +69,10 @@
       font-size: .95rem; font-weight: 600; transition: background .2s;
     }
     .drawer a:hover { background: rgba(255,255,255,.08); }
-    .drawer a.active { background: rgba(255,255,255,.14); border-left: 3px solid var(--accent); }
+    .drawer a.active {
+      background: rgba(255,255,255,.14);
+      border-left: 3px solid var(--accent);
+    }
     .drawer a i { width: 20px; text-align: center; }
     .overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,.5);
@@ -89,6 +93,7 @@
       border-radius: 18px; padding: 24px; box-shadow: var(--shadow);
       margin-bottom: 24px;
       display: flex; align-items: center; gap: 16px;
+      transition: background .3s, border-color .3s;
     }
     .page-header .icon {
       width: 56px; height: 56px; border-radius: 14px;
@@ -106,7 +111,7 @@
       border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
       display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
       justify-content: space-between;
-      transition: transform .2s, border-color .2s;
+      transition: transform .2s, border-color .2s, background .3s;
     }
     .reviewer-card:hover { transform: translateY(-2px); border-color: var(--primary); }
     .reviewer-card .left { display: flex; align-items: center; gap: 14px; }
@@ -174,6 +179,8 @@
   <script>
     (function () {
       'use strict';
+
+      /* ✅ FIX: initialize theme first */
       if (window.initTheme) window.initTheme();
 
       const hamburger = document.getElementById('hamburger');
@@ -186,7 +193,7 @@
       hamburger.addEventListener('click', () => toggleDrawer(!drawer.classList.contains('open')));
       overlay.addEventListener('click', () => toggleDrawer(false));
 
-      /* Get subject name from URL path: /subject/Animal%20Science */
+      /* Get subject name from URL: /subject/Animal%20Science */
       const pathParts = decodeURIComponent(window.location.pathname).split('/');
       const subjectName = pathParts[pathParts.length - 1];
 
@@ -196,7 +203,6 @@
           const data = await res.json();
           if (data.class) document.getElementById('drawerClass').textContent = data.class;
 
-          /* Drawer: all subjects, highlight current */
           const drawerSubjects = document.getElementById('drawerSubjects');
           drawerSubjects.innerHTML = data.subjects.map((s) => {
             const active = s.name === subjectName ? 'active' : '';
@@ -208,9 +214,7 @@
             a.addEventListener('click', () => toggleDrawer(false))
           );
 
-          /* Find current subject */
           const subject = data.subjects.find((s) => s.name === subjectName);
-
           if (!subject) {
             document.getElementById('content').innerHTML = `
               <div class="empty">
@@ -221,7 +225,6 @@
           }
 
           document.title = `${subject.name} – Pointers | BSAAE 1B`;
-
           renderSubject(subject);
         } catch (err) {
           document.getElementById('content').innerHTML =
